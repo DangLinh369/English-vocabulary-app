@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WOW! Yakiniku — English Vocabulary</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans:wght@400;600;700&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --yellow: #FFE600;
+  --black: #111111;
+  --white: #FAFAF5;
+  --gray: #E8E8E0;
+  --red: #E8272A;
+  --green: #1A7A4A;
+  --blue: #1A6FB5;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Noto Sans', sans-serif;
+  background: var(--black);
+  color: var(--white);
+  min-height: 100vh;
+}
+
+/* HEADER */
+header {
+  background: var(--yellow);
+  color: var(--black);
+  padding: 18px 24px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky; top: 0; z-index: 100;
+  border-bottom: 3px solid var(--black);
+}
+.logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 28px;
+  letter-spacing: 2px;
+  line-height: 1;
+}
+.logo span { color: var(--red); }
+.header-sub { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+
+/* TABS */
+.tabs {
+  display: flex;
+  background: #1a1a1a;
+  border-bottom: 2px solid #333;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.tabs::-webkit-scrollbar { display: none; }
+.tab {
+  padding: 12px 20px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
+  border-bottom: 3px solid transparent;
+  color: #888;
+  transition: all 0.2s;
+}
+.tab.active { color: var(--yellow); border-bottom-color: var(--yellow); }
+.tab:hover:not(.active) { color: #ccc; }
+
+/* SECTION PAGES */
+.page { display: none; padding: 24px 20px; max-width: 700px; margin: 0 auto; }
+.page.active { display: block; }
+
+/* CATEGORY GRID */
+.cat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 10px;
+  margin-bottom: 28px;
+}
+.cat-btn {
+  background: #1e1e1e;
+  border: 1.5px solid #333;
+  border-radius: 10px;
+  padding: 14px 10px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.cat-btn:hover, .cat-btn.active {
+  background: var(--yellow);
+  border-color: var(--yellow);
+  color: var(--black);
+}
+.cat-btn .cat-icon { font-size: 26px; display: block; margin-bottom: 6px; }
+.cat-btn .cat-name { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+
+/* WORD LIST */
+.word-list { display: flex; flex-direction: column; gap: 10px; }
+.word-card {
+  background: #1a1a1a;
+  border: 1.5px solid #2a2a2a;
+  border-radius: 12px;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  cursor: pointer;
+  transition: border-color 0.15s;
+  position: relative;
+}
+.word-card:hover { border-color: var(--yellow); }
+.word-card .emoji { font-size: 28px; flex-shrink: 0; width: 40px; text-align: center; }
+.word-card .texts { flex: 1; }
+.word-card .en { font-size: 17px; font-weight: 700; color: var(--white); }
+.word-card .vi { font-size: 13px; color: #aaa; margin-top: 2px; }
+.word-card .pron { font-size: 12px; color: #666; font-style: italic; }
+.speak-btn {
+  background: none; border: 1.5px solid #444;
+  border-radius: 50%; width: 36px; height: 36px;
+  cursor: pointer; color: #888; font-size: 16px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; transition: all 0.15s;
+}
+.speak-btn:hover { border-color: var(--yellow); color: var(--yellow); }
+
+/* FLASHCARD */
+.fc-area { perspective: 1000px; margin-bottom: 20px; }
+.fc-inner {
+  width: 100%; height: 220px;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.5s cubic-bezier(.4,2,.4,.8);
+  cursor: pointer;
+}
+.fc-inner.flipped { transform: rotateY(180deg); }
+.fc-front, .fc-back {
+  position: absolute; inset: 0;
+  border-radius: 16px;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  backface-visibility: hidden;
+  padding: 24px;
+  text-align: center;
+}
+.fc-front {
+  background: var(--yellow);
+  color: var(--black);
+  border: 3px solid #ccc;
+}
+.fc-back {
+  background: #1a1a1a;
+  border: 3px solid var(--yellow);
+  transform: rotateY(180deg);
+}
+.fc-emoji { font-size: 52px; margin-bottom: 12px; }
+.fc-main { font-family: 'Bebas Neue', sans-serif; font-size: 36px; letter-spacing: 1px; }
+.fc-sub { font-size: 14px; color: #666; margin-top: 4px; }
+.fc-back .fc-main { color: var(--yellow); font-size: 32px; }
+.fc-back .fc-vi { font-size: 16px; color: #ccc; margin-top: 8px; }
+.fc-back .fc-pron { font-size: 13px; color: #666; font-style: italic; margin-top: 4px; }
+.fc-hint { text-align: center; font-size: 12px; color: #555; margin-bottom: 16px; letter-spacing: 0.08em; text-transform: uppercase; }
+.fc-nav {
+  display: flex; gap: 12px; align-items: center; justify-content: center; margin-bottom: 16px;
+}
+.fc-nav button {
+  background: #222; border: 1.5px solid #444; border-radius: 8px;
+  color: var(--white); padding: 10px 20px; font-weight: 700;
+  cursor: pointer; font-size: 14px; transition: all 0.15s;
+}
+.fc-nav button:hover { background: var(--yellow); color: var(--black); border-color: var(--yellow); }
+.fc-counter { font-size: 13px; color: #666; min-width: 60px; text-align: center; }
+.fc-speak-row { display: flex; justify-content: center; margin-bottom: 16px; }
+.fc-cat-select {
+  background: #1a1a1a; border: 1.5px solid #333; color: var(--white);
+  border-radius: 8px; padding: 8px 14px; font-size: 13px;
+  width: 100%; margin-bottom: 16px; cursor: pointer;
+}
+
+/* QUIZ */
+.quiz-card {
+  background: #1a1a1a; border: 2px solid #2a2a2a;
+  border-radius: 16px; padding: 24px; margin-bottom: 16px;
+}
+.quiz-q { font-size: 14px; color: #888; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px; }
+.quiz-emoji { font-size: 48px; margin-bottom: 10px; display: block; }
+.quiz-word { font-family: 'Bebas Neue', sans-serif; font-size: 38px; color: var(--yellow); letter-spacing: 1px; }
+.quiz-vi { font-size: 15px; color: #aaa; margin-top: 4px; }
+.quiz-options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
+.quiz-opt {
+  background: #222; border: 1.5px solid #333;
+  border-radius: 10px; padding: 14px 12px;
+  font-size: 14px; font-weight: 600;
+  cursor: pointer; text-align: center;
+  transition: all 0.15s; color: var(--white);
+}
+.quiz-opt:hover:not(.disabled) { border-color: var(--yellow); color: var(--yellow); }
+.quiz-opt.correct { background: #0f3d22; border-color: #2ecc71; color: #2ecc71; }
+.quiz-opt.wrong { background: #3d0f0f; border-color: var(--red); color: var(--red); }
+.quiz-opt.disabled { cursor: not-allowed; opacity: 0.6; }
+.quiz-score {
+  display: flex; gap: 16px; margin-bottom: 20px;
+}
+.score-box {
+  background: #1a1a1a; border: 1.5px solid #2a2a2a;
+  border-radius: 10px; padding: 10px 18px; text-align: center; flex: 1;
+}
+.score-box .num { font-family: 'Bebas Neue', sans-serif; font-size: 28px; }
+.score-box .lbl { font-size: 11px; color: #666; text-transform: uppercase; letter-spacing: 0.06em; }
+.quiz-feedback {
+  text-align: center; font-size: 15px; font-weight: 700;
+  padding: 10px; border-radius: 8px; margin-top: 12px;
+  display: none;
+}
+.quiz-feedback.show { display: block; }
+.quiz-feedback.ok { background: #0f3d22; color: #2ecc71; }
+.quiz-feedback.no { background: #3d0f0f; color: var(--red); }
+.quiz-next-btn {
+  width: 100%; background: var(--yellow); color: var(--black);
+  border: none; border-radius: 10px; padding: 14px;
+  font-weight: 700; font-size: 15px; cursor: pointer;
+  margin-top: 14px; display: none; letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.quiz-next-btn.show { display: block; }
+
+/* PHRASES */
+.phrase-group { margin-bottom: 28px; }
+.phrase-group-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 22px; letter-spacing: 2px;
+  color: var(--yellow); margin-bottom: 12px;
+  padding-bottom: 6px; border-bottom: 1px solid #2a2a2a;
+}
+.phrase-row {
+  background: #1a1a1a; border: 1.5px solid #2a2a2a;
+  border-radius: 10px; padding: 14px 16px;
+  margin-bottom: 8px; display: flex;
+  gap: 12px; align-items: flex-start;
+}
+.phrase-row:hover { border-color: #444; }
+.phrase-en { font-size: 15px; font-weight: 700; color: var(--white); margin-bottom: 4px; }
+.phrase-vi { font-size: 13px; color: #888; }
+.phrase-speak {
+  background: none; border: 1.5px solid #333; border-radius: 50%;
+  width: 34px; height: 34px; flex-shrink: 0; margin-top: 2px;
+  cursor: pointer; color: #666; font-size: 15px;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.15s;
+}
+.phrase-speak:hover { border-color: var(--yellow); color: var(--yellow); }
+
+/* Section title */
+.section-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 26px; letter-spacing: 2px; color: var(--white);
+  margin-bottom: 18px;
+}
+.section-title span { color: var(--yellow); }
+
+/* Progress bar */
+.progress-bar { background: #2a2a2a; border-radius: 4px; height: 6px; margin-bottom: 20px; }
+.progress-fill { background: var(--yellow); height: 6px; border-radius: 4px; transition: width 0.3s; }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <div class="logo">W<span>O</span>W! YAKINIKU</div>
+    <div class="header-sub">🇬🇧 Staff English Vocabulary</div>
+  </div>
+  <div style="font-family:'Bebas Neue',sans-serif;font-size:40px;color:var(--black);opacity:0.15;">焼肉</div>
+</header>
+
+<div class="tabs">
+  <div class="tab active" onclick="showPage('learn')">📖 Học từ vựng</div>
+  <div class="tab" onclick="showPage('flash')">🃏 Flashcard</div>
+  <div class="tab" onclick="showPage('quiz')">🎯 Quiz</div>
+  <div class="tab" onclick="showPage('phrases')">💬 Câu giao tiếp</div>
+</div>
+
+<!-- ===== PAGE: HỌC TỪ VỰNG ===== -->
+<div class="page active" id="page-learn">
+  <div class="section-title">Chọn <span>chủ đề</span></div>
+  <div class="cat-grid" id="cat-grid"></div>
+  <div class="word-list" id="word-list"></div>
+</div>
+
+<!-- ===== PAGE: FLASHCARD ===== -->
+<div class="page" id="page-flash">
+  <div class="section-title">Thẻ <span>lật</span></div>
+  <select class="fc-cat-select" id="fc-cat-select" onchange="initFlash()"></select>
+  <div class="progress-bar"><div class="progress-fill" id="fc-progress"></div></div>
+  <div class="fc-hint">👆 Bấm vào thẻ để lật</div>
+  <div class="fc-area">
+    <div class="fc-inner" id="fc-inner" onclick="flipCard()">
+      <div class="fc-front" id="fc-front">
+        <div class="fc-emoji" id="fc-emoji">🥩</div>
+        <div class="fc-main" id="fc-vi-text">Thịt bò</div>
+        <div class="fc-sub">Tiếng Việt → Đoán tiếng Anh</div>
+      </div>
+      <div class="fc-back">
+        <div class="fc-main" id="fc-en-text">BEEF</div>
+        <div class="fc-vi" id="fc-vi-back">Thịt bò</div>
+        <div class="fc-pron" id="fc-pron-text">/biːf/</div>
+      </div>
+    </div>
+  </div>
+  <div class="fc-speak-row">
+    <button class="speak-btn" style="width:auto;border-radius:20px;padding:8px 18px;gap:6px;display:flex;align-items:center;" onclick="speakCurrent()">
+      🔊 Nghe phát âm
+    </button>
+  </div>
+  <div class="fc-nav">
+    <button onclick="fcPrev()">← Trước</button>
+    <span class="fc-counter" id="fc-counter">1 / 10</span>
+    <button onclick="fcNext()">Tiếp →</button>
+  </div>
+</div>
+
+<!-- ===== PAGE: QUIZ ===== -->
+<div class="page" id="page-quiz">
+  <div class="section-title">Kiểm tra <span>kiến thức</span></div>
+  <div class="quiz-score">
+    <div class="score-box"><div class="num" id="q-correct" style="color:#2ecc71">0</div><div class="lbl">Đúng</div></div>
+    <div class="score-box"><div class="num" id="q-wrong" style="color:var(--red)">0</div><div class="lbl">Sai</div></div>
+    <div class="score-box"><div class="num" id="q-total" style="color:var(--yellow)">0</div><div class="lbl">Tổng</div></div>
+  </div>
+  <div class="quiz-card">
+    <div class="quiz-q">Tiếng Anh của từ này là gì?</div>
+    <span class="quiz-emoji" id="q-emoji">🥩</span>
+    <div class="quiz-vi" id="q-vi">Thịt bò</div>
+    <div class="quiz-options" id="q-options"></div>
+    <div class="quiz-feedback" id="q-feedback"></div>
+    <button class="quiz-next-btn" id="q-next" onclick="nextQuestion()">Câu tiếp theo →</button>
+  </div>
+  <button onclick="resetQuiz()" style="width:100%;background:#222;border:1.5px solid #444;color:#888;border-radius:10px;padding:12px;font-size:13px;cursor:pointer;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;">↺ Bắt đầu lại</button>
+</div>
+
+<!-- ===== PAGE: CÂU GIAO TIẾP ===== -->
+<div class="page" id="page-phrases">
+  <div class="section-title">Câu <span>giao tiếp</span></div>
+  <div id="phrase-content"></div>
+</div>
+
+<script>
+// ============ DATA ============
+const categories = [
+  { id: 'beef', name: 'Thịt bò', icon: '🥩' },
+  { id: 'pork', name: 'Thịt heo', icon: '🐷' },
+  { id: 'chicken', name: 'Thịt gà', icon: '🐔' },
+  { id: 'lamb', name: 'Thịt cừu', icon: '🐑' },
+  { id: 'hotpot', name: 'Lẩu', icon: '🍲' },
+  { id: 'sides', name: 'Món ăn kèm', icon: '🥗' },
+  { id: 'drinks', name: 'Đồ uống', icon: '🥤' },
+  { id: 'equipment', name: 'Dụng cụ', icon: '🍽️' },
+  { id: 'sauces', name: 'Xốt & Gia vị', icon: '🫙' },
+  { id: 'buffet', name: 'Buffet', icon: '♾️' },
+];
+
+const words = {
+  beef: [
+    { en: 'Beef', vi: 'Thịt bò', pron: '/biːf/', emoji: '🥩' },
+    { en: 'Short rib', vi: 'Dẻ sườn bò', pron: '/ʃɔːrt rɪb/', emoji: '🥩' },
+    { en: 'Beef belly', vi: 'Ba chỉ bò', pron: '/biːf ˈbɛli/', emoji: '🥩' },
+    { en: 'Chuck roll', vi: 'Lõi vai bò', pron: '/tʃʌk roʊl/', emoji: '🥩' },
+    { en: 'Beef brisket', vi: 'Gầu bò', pron: '/biːf ˈbrɪskɪt/', emoji: '🥩' },
+    { en: 'Wagyu beef', vi: 'Bò Wagyu', pron: '/ˈwɑːɡjuː biːf/', emoji: '🥩' },
+    { en: 'Snowflake beef', vi: 'Bò bông tuyết', pron: '/ˈsnoʊfleɪk biːf/', emoji: '🥩' },
+    { en: 'Premium short rib', vi: 'Sườn bò hảo hạng', pron: '/ˈpriːmiəm ʃɔːrt rɪb/', emoji: '🥩' },
+    { en: 'Beef flap meat', vi: 'Diềm bụng bò', pron: '/biːf flæp miːt/', emoji: '🥩' },
+    { en: 'Beef tongue', vi: 'Lưỡi bò', pron: '/biːf tʌŋ/', emoji: '🥩' },
+    { en: 'Beef sirloin', vi: 'Thăn ngoại bò', pron: '/biːf ˈsɜːrlɔɪn/', emoji: '🥩' },
+  ],
+  pork: [
+    { en: 'Pork belly', vi: 'Ba chỉ heo', pron: '/pɔːrk ˈbɛli/', emoji: '🐷' },
+    { en: 'Pork ribs', vi: 'Sườn heo', pron: '/pɔːrk rɪbz/', emoji: '🐷' },
+    { en: 'Pork cheek', vi: 'Má heo', pron: '/pɔːrk tʃiːk/', emoji: '🐷' },
+    { en: 'Pork shoulder', vi: 'Nạc vai heo', pron: '/pɔːrk ˈʃoʊldər/', emoji: '🐷' },
+    { en: 'Crispy pork shoulder', vi: 'Nạc vai giòn', pron: '/ˈkrɪspi pɔːrk ˈʃoʊldər/', emoji: '🐷' },
+  ],
+  chicken: [
+    { en: 'Chicken thigh', vi: 'Thịt đùi gà', pron: '/ˈtʃɪkɪn θaɪ/', emoji: '🐔' },
+    { en: 'Grilled chicken', vi: 'Gà nướng', pron: '/ɡrɪld ˈtʃɪkɪn/', emoji: '🐔' },
+  ],
+  lamb: [
+    { en: 'Aussie lamb', vi: 'Cừu Úc', pron: '/ˈɒzi læm/', emoji: '🐑' },
+    { en: 'Lamb shoulder', vi: 'Nạc vai cừu Úc', pron: '/læm ˈʃoʊldər/', emoji: '🐑' },
+    { en: 'Lamb rib', vi: 'Sườn cừu Úc', pron: '/læm rɪb/', emoji: '🐑' },
+  ],
+  hotpot: [
+    { en: 'Hot pot', vi: 'Lẩu', pron: '/hɒt pɒt/', emoji: '🍲' },
+    { en: 'Sukiyaki', vi: 'Lẩu sukiyaki', pron: '/ˌsuːkiˈjɑːki/', emoji: '🍲' },
+    { en: 'Shabu-shabu', vi: 'Lẩu shabu-shabu', pron: '/ˈʃɑːbuː ˈʃɑːbuː/', emoji: '🍲' },
+    { en: 'Broth', vi: 'Nước lẩu/dùng', pron: '/brɒθ/', emoji: '🍲' },
+    { en: 'Ramen noodles', vi: 'Mì ramen', pron: '/ˈrɑːmən ˈnuːdəlz/', emoji: '🍜' },
+    { en: 'Glass noodles', vi: 'Bún nưa (miến)', pron: '/ɡlɑːs ˈnuːdəlz/', emoji: '🍜' },
+    { en: 'Mushroom', vi: 'Nấm', pron: '/ˈmʌʃruːm/', emoji: '🍄' },
+    { en: 'Vegetables', vi: 'Rau lẩu', pron: '/ˈvɛdʒtəbəlz/', emoji: '🥬' },
+  ],
+  sides: [
+    { en: 'Japanese rice', vi: 'Cơm gạo Nhật', pron: '/ˌdʒæpəˈniːz raɪs/', emoji: '🍚' },
+    { en: 'Stone bowl rice', vi: 'Cơm bát đá', pron: '/stoʊn boʊl raɪs/', emoji: '🍚' },
+    { en: 'Miso soup', vi: 'Súp miso', pron: '/ˈmiːsoʊ suːp/', emoji: '🍜' },
+    { en: 'Kimchi', vi: 'Kim chi', pron: '/ˈkɪmtʃi/', emoji: '🥬' },
+    { en: 'Onsen egg', vi: 'Trứng onsen', pron: '/ˈɒnsɛn ɛɡ/', emoji: '🥚' },
+    { en: 'Edamame', vi: 'Đậu nành Nhật', pron: '/ˌɛdəˈmɑːmi/', emoji: '🫘' },
+    { en: 'Soft tofu with ponzu', vi: 'Đậu hũ non xốt ponzu', pron: '/sɒft ˈtoʊfuː wɪð ˈpɒnzuː/', emoji: '🫘' },
+    { en: 'Cabbage salad with sesame', vi: 'Bắp cải trộn xốt mè', pron: '/ˈkæbɪdʒ ˈsæləd wɪð ˈsɛzəmi/', emoji: '🥗' },
+    { en: 'Fresh vegetables', vi: 'Rau tươi', pron: '/frɛʃ ˈvɛdʒtəbəlz/', emoji: '🥦' },
+    { en: 'Green salad', vi: 'Salad rau xanh', pron: '/ɡriːn ˈsæləd/', emoji: '🥗' },
+    { en: 'Grilled corn with butter & cheese', vi: 'Ngô nướng bơ phô mai', pron: '/ɡrɪld kɔːrn wɪð ˈbʌtər ænd tʃiːz/', emoji: '🌽' },
+    { en: 'Seasonal fruit', vi: 'Hoa quả theo mùa', pron: '/ˈsiːzənəl fruːt/', emoji: '🍓' },
+    { en: 'Yakult yogurt', vi: 'Sữa chua Yakult', pron: '/ˈjæk.ʊlt ˈjoʊɡərt/', emoji: '🥛' },
+    { en: 'Yuzu lemon sorbet', vi: 'Sorbet chanh leo yuzu', pron: '/ˈjuːzuː ˈlɛmən ˈsɔːrbɪt/', emoji: '🍋' },
+  ],
+  drinks: [
+    { en: 'Still water', vi: 'Nước suối', pron: '/stɪl ˈwɔːtər/', emoji: '💧' },
+    { en: 'Mineral water', vi: 'Nước khoáng', pron: '/ˈmɪnərəl ˈwɔːtər/', emoji: '💧' },
+    { en: 'Cola', vi: 'Coca-Cola', pron: '/ˈkoʊlə/', emoji: '🥤' },
+    { en: 'Zero sugar cola', vi: 'Coca-Cola Zero', pron: '/ˈzɪəroʊ ˈʃʊɡər ˈkoʊlə/', emoji: '🥤' },
+    { en: 'Lemongrass lemon tea', vi: 'Trà chanh với sả', pron: '/ˈlɛmənɡrɑːs ˈlɛmən tiː/', emoji: '🍵' },
+    { en: 'Peach chia tea', vi: 'Trà đào hạt chia', pron: '/piːtʃ ˈtʃiːə tiː/', emoji: '🍵' },
+    { en: 'Kombucha', vi: 'Trà kombucha', pron: '/kɒmˈbuːtʃə/', emoji: '🫙' },
+    { en: 'Beer', vi: 'Bia', pron: '/bɪər/', emoji: '🍺' },
+    { en: 'Non-alcoholic beer', vi: 'Bia không cồn', pron: '/nɒn ˌælkəˈhɒlɪk bɪər/', emoji: '🍺' },
+  ],
+  equipment: [
+    { en: 'Chopsticks', vi: 'Đũa', pron: '/ˈtʃɒpstɪks/', emoji: '🥢' },
+    { en: 'Fork', vi: 'Nĩa / Dĩa', pron: '/fɔːrk/', emoji: '🍴' },
+    { en: 'Spoon', vi: 'Muỗng / Thìa', pron: '/spuːn/', emoji: '🥄' },
+    { en: 'Knife', vi: 'Dao', pron: '/naɪf/', emoji: '🔪' },
+    { en: 'Plate', vi: 'Đĩa', pron: '/pleɪt/', emoji: '🍽️' },
+    { en: 'Bowl', vi: 'Chén / Bát', pron: '/boʊl/', emoji: '🥣' },
+    { en: 'Grill / Grate', vi: 'Vỉ nướng', pron: '/ɡrɪl / ɡreɪt/', emoji: '🔥' },
+    { en: 'Tongs', vi: 'Kẹp nướng', pron: '/tɒŋz/', emoji: '🫳' },
+    { en: 'Scissors', vi: 'Kéo (cắt thịt)', pron: '/ˈsɪzərz/', emoji: '✂️' },
+    { en: 'Napkin', vi: 'Khăn giấy', pron: '/ˈnæpkɪn/', emoji: '🧻' },
+    { en: 'Wet wipe', vi: 'Khăn ướt', pron: '/wɛt waɪp/', emoji: '🧻' },
+    { en: 'Dipping sauce bowl', vi: 'Chén xốt chấm', pron: '/ˈdɪpɪŋ sɔːs boʊl/', emoji: '🥣' },
+    { en: 'Table', vi: 'Bàn ăn', pron: '/ˈteɪbəl/', emoji: '🪑' },
+    { en: 'Menu', vi: 'Thực đơn', pron: '/ˈmɛnjuː/', emoji: '📋' },
+    { en: 'Bill / Check', vi: 'Hóa đơn', pron: '/bɪl / tʃɛk/', emoji: '🧾' },
+  ],
+  sauces: [
+    { en: 'Spicy miso sauce', vi: 'Xốt miso cay', pron: '/ˈspaɪsi ˈmiːsoʊ sɔːs/', emoji: '🫙' },
+    { en: 'Cardamom sauce', vi: 'Xốt thảo quả', pron: '/ˈkɑːrdəməm sɔːs/', emoji: '🫙' },
+    { en: 'BBQ sauce', vi: 'Xốt BBQ', pron: '/ˌbiːbiːˈkjuː sɔːs/', emoji: '🫙' },
+    { en: 'Ponzu sauce', vi: 'Xốt ponzu', pron: '/ˈpɒnzuː sɔːs/', emoji: '🫙' },
+    { en: 'Sesame sauce', vi: 'Xốt mè', pron: '/ˈsɛzəmi sɔːs/', emoji: '🫙' },
+    { en: 'Salt & pepper', vi: 'Muối & tiêu', pron: '/sɔːlt ænd ˈpɛpər/', emoji: '🧂' },
+  ],
+  buffet: [
+    { en: 'All-you-can-eat buffet', vi: 'Buffet không giới hạn', pron: '/ɔːl jʊ kæn iːt ˈbʌfeɪ/', emoji: '♾️' },
+    { en: 'Time limit', vi: 'Giới hạn thời gian', pron: '/taɪm ˈlɪmɪt/', emoji: '⏱️' },
+    { en: '75 minutes', vi: '75 phút', pron: '/ˈsɛvənti faɪv ˈmɪnɪts/', emoji: '⏱️' },
+    { en: 'Per person', vi: 'Mỗi người / mỗi đầu người', pron: '/pər ˈpɜːrsən/', emoji: '👤' },
+    { en: 'Price per person', vi: 'Giá mỗi người', pron: '/praɪs pər ˈpɜːrsən/', emoji: '💰' },
+    { en: 'VAT not included', vi: 'Chưa bao gồm thuế VAT', pron: '/væt nɒt ɪnˈkluːdɪd/', emoji: '🧾' },
+    { en: 'Order more', vi: 'Gọi thêm', pron: '/ˈɔːrdər mɔːr/', emoji: '📱' },
+    { en: 'QR code', vi: 'Mã QR', pron: '/ˌkjuːˈɑːr koʊd/', emoji: '📱' },
+    { en: 'Refill', vi: 'Gọi thêm / Thêm nước', pron: '/ˌriːˈfɪl/', emoji: '🔄' },
+  ],
+};
+
+const phrases = [
+  {
+    group: '🧹 Xin phép dọn bàn',
+    items: [
+      { en: 'May I take this plate for you?', vi: 'Tôi có thể lấy đĩa này không ạ?' },
+      { en: 'Are you done with this? May I clear it?', vi: 'Anh/chị dùng xong chưa? Tôi có thể dọn không?' },
+      { en: 'Excuse me, shall I take these away?', vi: 'Xin lỗi, tôi dọn những thứ này nhé?' },
+      { en: 'Is it okay if I clear the table a bit?', vi: 'Anh/chị cho tôi dọn bàn một chút được không?' },
+    ]
+  },
+  {
+    group: '😊 Hỏi thăm sự hài lòng',
+    items: [
+      { en: 'Is everything okay with your meal?', vi: 'Bữa ăn của anh/chị có ổn không ạ?' },
+      { en: 'How is everything so far?', vi: 'Mọi thứ đến giờ ổn không ạ?' },
+      { en: 'Are you enjoying your meal?', vi: 'Anh/chị có thích bữa ăn không ạ?' },
+      { en: 'Is there anything I can do to make your experience better?', vi: 'Tôi có thể làm gì để phục vụ tốt hơn không?' },
+    ]
+  },
+  {
+    group: '🔥 Lẩu & Nướng',
+    items: [
+      { en: 'Please scan the QR code here to order. Thank you!', vi: 'Anh/chị vui lòng quét mã QR tại đây để gọi món nhé!' },
+      { en: 'Would you like me to change the broth?', vi: 'Anh/chị có muốn tôi thay nước lẩu không?' },
+      { en: 'Would you like me to change the grill?', vi: 'Anh/chị có muốn tôi thay vỉ nướng không?' },
+      { en: 'Let me know when you are ready to order more.', vi: 'Khi nào muốn gọi thêm, cứ báo tôi nhé.' },
+      { en: 'Please be careful — the grill is very hot!', vi: 'Anh/chị cẩn thận — vỉ nướng rất nóng ạ!' },
+      { en: 'The soup is ready. Please be careful, it is very hot!', vi: 'Nồi lẩu sẵn sàng rồi ạ. Cẩn thận vì rất nóng nhé!' },
+      { en: 'Would you like a refill on your drinks?', vi: 'Anh/chị có muốn thêm nước uống không?' },
+      { en: 'You have about 15 minutes left for your session.', vi: 'Anh/chị còn khoảng 15 phút nữa là hết giờ ạ.' },
+    ]
+  },
+  {
+    group: '🛎️ Giới thiệu & Chào hỏi',
+    items: [
+      { en: 'Welcome to WOW! Yakiniku!', vi: 'Chào mừng đến với WOW! Yakiniku!' },
+      { en: 'How many people in your group?', vi: 'Bàn của anh/chị mấy người ạ?' },
+      { en: 'Please follow me to your table.', vi: 'Mời anh/chị đi theo tôi về bàn ạ.' },
+      { en: 'Here is our menu. Please take your time.', vi: 'Đây là menu. Anh/chị xem từ từ nhé.' },
+      { en: 'We have a 75-minute dining time.', vi: 'Nhà hàng chúng tôi có giới hạn 75 phút dùng bữa ạ.' },
+      { en: 'Prices do not include VAT.', vi: 'Giá chưa bao gồm thuế VAT ạ.' },
+      { en: 'Dry utensils — spoons, chopsticks, and napkins — are kept in this table drawer.', vi: 'Dụng cụ như muỗng, đũa và khăn giấy khô được để trong ngăn bàn này.' },
+      { en: 'Wet wipes are 5,000 VND each. Dry napkins are free.', vi: 'Khăn giấy ướt 5.000đ một cái, khăn giấy khô miễn phí.' },
+      { en: 'The buffet price does not include drinks or VAT.', vi: 'Vé buffet chưa bao gồm nước và phí VAT.' },
+    ]
+  },
+  {
+    group: '🚪 Tiễn khách',
+    items: [
+      { en: 'Thank you so much! Hope to see you again.', vi: 'Cảm ơn anh/chị rất nhiều! Hẹn gặp lại.' },
+      { en: 'Have a great evening! Take care.', vi: 'Chúc anh/chị buổi tối vui vẻ!' },
+      { en: 'Here is your bill. Thank you for dining with us!', vi: 'Đây là hóa đơn. Cảm ơn anh/chị đã đến!' },
+    ]
+  },
+  {
+    group: '📋 Quy định & Ưu đãi',
+    items: [
+      { en: 'I am sorry, but according to our restaurant policy, we are unable to do that.', vi: 'Xin lỗi, theo quy định của nhà hàng, chúng tôi không thể làm như vậy.' },
+      { en: 'Unfortunately, this is not something we are able to accommodate.', vi: 'Rất tiếc, đây là điều chúng tôi không thể đáp ứng được.' },
+      { en: 'I completely understand, but this is our policy. I hope you understand.', vi: 'Tôi hoàn toàn hiểu, nhưng đây là quy định của chúng tôi. Mong anh/chị thông cảm.' },
+      { en: 'This offer is exclusively for guests using this service.', vi: 'Đây là ưu đãi dành riêng cho những khách hàng sử dụng dịch vụ này.' },
+      { en: 'This promotion is only available for buffet guests.', vi: 'Ưu đãi này chỉ áp dụng cho khách dùng buffet.' },
+      { en: 'This discount is available for members only.', vi: 'Ưu đãi này chỉ dành cho khách hàng thành viên.' },
+      { en: 'I am afraid this offer has already expired.', vi: 'Rất tiếc, ưu đãi này đã hết hạn rồi ạ.' },
+      { en: 'This voucher cannot be combined with other promotions.', vi: 'Voucher này không được áp dụng cùng với các ưu đãi khác.' },
+      { en: 'This offer is not available on Saturdays and Sundays.', vi: 'Ưu đãi này không áp dụng vào thứ 7 và chủ nhật.' },
+    ]
+  },
+  {
+    group: '🙏 Xin lỗi & Xử lý tình huống',
+    items: [
+      { en: 'I sincerely apologize for the inconvenience.', vi: 'Tôi thành thật xin lỗi vì sự bất tiện này.' },
+      { en: 'I apologize for our carelessness. It will not happen again.', vi: 'Xin lỗi vì sự bất cẩn này. Chúng tôi sẽ chú ý hơn.' },
+      { en: 'I am sorry for the lack of professionalism. Please allow me to fix this right away.', vi: 'Xin lỗi vì sự thiếu chuyên nghiệp này. Để tôi khắc phục ngay.' },
+      { en: 'Thank you so much for your patience.', vi: 'Cảm ơn anh/chị đã kiên nhẫn chờ đợi.' },
+      { en: 'I truly apologize for the wait.', vi: 'Tôi thực sự xin lỗi vì đã để anh/chị chờ lâu.' },
+    ]
+  },
+  {
+    group: '⏳ Khách chờ món / chưa có đồ ăn',
+    items: [
+      { en: 'Your order is on its way. Thank you for your patience!', vi: 'Món của anh/chị đang được chuẩn bị. Cảm ơn đã chờ!' },
+      { en: 'Please wait a moment — your food will be served very shortly.', vi: 'Vui lòng đợi một chút, món ăn sẽ sớm được phục vụ ạ.' },
+      { en: 'I am so sorry for the wait. We will bring your order right away.', vi: 'Tôi rất tiếc khi anh/chị phải chờ. Chúng tôi sẽ mang ra ngay.' },
+      { en: 'I completely understand your frustration. Let me check on your order immediately.', vi: 'Tôi hiểu sự khó chịu của anh/chị. Để tôi kiểm tra đơn ngay.' },
+      { en: 'I am sorry to hear that. We will take care of it right away for you.', vi: 'Tôi rất tiếc khi bạn gặp điều này, chúng tôi sẽ phục vụ ngay cho bạn.' },
+      { en: 'Your food is being prepared and will be out in just a few minutes.', vi: 'Món ăn đang được chuẩn bị và sẽ ra trong vài phút nữa ạ.' },
+      { en: 'We are a little busy right now, but your order is our priority.', vi: 'Hiện nhà hàng hơi bận, nhưng đơn của anh/chị được ưu tiên phục vụ.' },
+    ]
+  },
+  {
+    group: '🆘 Khi không hiểu',
+    items: [
+      { en: "I'm sorry, could you say that again?", vi: 'Xin lỗi, anh/chị có thể nhắc lại không?' },
+      { en: "I'm sorry, I don't understand. One moment please.", vi: 'Xin lỗi tôi không hiểu. Xin đợi tôi một chút.' },
+      { en: 'Let me get my colleague for you.', vi: 'Để tôi gọi đồng nghiệp ra hỗ trợ anh/chị.' },
+    ]
+  },
+];
+
+// ============ LEARN PAGE ============
+let currentCat = 'beef';
+function renderCatGrid() {
+  const grid = document.getElementById('cat-grid');
+  grid.innerHTML = categories.map(c => `
+    <div class="cat-btn ${c.id === currentCat ? 'active' : ''}" onclick="selectCat('${c.id}')">
+      <span class="cat-icon">${c.icon}</span>
+      <span class="cat-name">${c.name}</span>
+    </div>
+  `).join('');
+}
+function renderWordList(catId) {
+  const list = document.getElementById('word-list');
+  const w = words[catId];
+  list.innerHTML = w.map((word, i) => `
+    <div class="word-card">
+      <div class="emoji">${word.emoji}</div>
+      <div class="texts">
+        <div class="en">${word.en}</div>
+        <div class="vi">${word.vi}</div>
+        <div class="pron">${word.pron}</div>
+      </div>
+      <button class="speak-btn" onclick="speak('${word.en.replace(/'/g,"\\'")}')">🔊</button>
+    </div>
+  `).join('');
+}
+function selectCat(id) {
+  currentCat = id;
+  renderCatGrid();
+  renderWordList(id);
+}
+
+// ============ FLASHCARD ============
+let fcWords = [], fcIdx = 0;
+function initFlash() {
+  const sel = document.getElementById('fc-cat-select').value;
+  if (sel === 'all') {
+    fcWords = Object.values(words).flat();
+  } else {
+    fcWords = words[sel] || [];
+  }
+  fcIdx = 0;
+  document.getElementById('fc-inner').classList.remove('flipped');
+  updateFC();
+}
+function updateFC() {
+  if (!fcWords.length) return;
+  const w = fcWords[fcIdx];
+  document.getElementById('fc-emoji').textContent = w.emoji;
+  document.getElementById('fc-vi-text').textContent = w.vi;
+  document.getElementById('fc-en-text').textContent = w.en.toUpperCase();
+  document.getElementById('fc-vi-back').textContent = w.vi;
+  document.getElementById('fc-pron-text').textContent = w.pron;
+  document.getElementById('fc-counter').textContent = `${fcIdx + 1} / ${fcWords.length}`;
+  const pct = ((fcIdx + 1) / fcWords.length * 100).toFixed(0);
+  document.getElementById('fc-progress').style.width = pct + '%';
+  document.getElementById('fc-inner').classList.remove('flipped');
+}
+function flipCard() { document.getElementById('fc-inner').classList.toggle('flipped'); }
+function fcNext() { if (fcIdx < fcWords.length - 1) { fcIdx++; updateFC(); } }
+function fcPrev() { if (fcIdx > 0) { fcIdx--; updateFC(); } }
+function speakCurrent() { if (fcWords.length) speak(fcWords[fcIdx].en); }
+function populateFCSelect() {
+  const sel = document.getElementById('fc-cat-select');
+  sel.innerHTML = '<option value="all">Tất cả từ vựng</option>' +
+    categories.map(c => `<option value="${c.id}">${c.icon} ${c.name}</option>`).join('');
+  initFlash();
+}
+
+// ============ QUIZ ============
+let allWords = Object.values(words).flat();
+let qCorrect = 0, qWrong = 0, qTotal = 0;
+let currentQ = null;
+function getQuestion() {
+  const w = allWords[Math.floor(Math.random() * allWords.length)];
+  const wrong = allWords.filter(x => x.en !== w.en);
+  const opts = [w];
+  while (opts.length < 4) {
+    const r = wrong[Math.floor(Math.random() * wrong.length)];
+    if (!opts.find(o => o.en === r.en)) opts.push(r);
+  }
+  opts.sort(() => Math.random() - 0.5);
+  return { word: w, options: opts };
+}
+function renderQuestion() {
+  currentQ = getQuestion();
+  document.getElementById('q-emoji').textContent = currentQ.word.emoji;
+  document.getElementById('q-vi').textContent = currentQ.word.vi;
+  const opts = document.getElementById('q-options');
+  opts.innerHTML = currentQ.options.map(o => `
+    <button class="quiz-opt" onclick="checkAnswer(this, '${o.en.replace(/'/g,"\\'")}', '${currentQ.word.en.replace(/'/g,"\\'")}')">${o.en}</button>
+  `).join('');
+  document.getElementById('q-feedback').className = 'quiz-feedback';
+  document.getElementById('q-next').className = 'quiz-next-btn';
+}
+function checkAnswer(btn, chosen, correct) {
+  document.querySelectorAll('.quiz-opt').forEach(b => b.classList.add('disabled'));
+  qTotal++;
+  if (chosen === correct) {
+    btn.classList.add('correct');
+    qCorrect++;
+    showFeedback('✅ Đúng rồi! Well done!', 'ok');
+  } else {
+    btn.classList.add('wrong');
+    qWrong++;
+    document.querySelectorAll('.quiz-opt').forEach(b => {
+      if (b.textContent.trim() === correct) b.classList.add('correct');
+    });
+    showFeedback(`❌ Sai rồi! Đáp án đúng: "${correct}"`, 'no');
+  }
+  document.getElementById('q-correct').textContent = qCorrect;
+  document.getElementById('q-wrong').textContent = qWrong;
+  document.getElementById('q-total').textContent = qTotal;
+  document.getElementById('q-next').className = 'quiz-next-btn show';
+}
+function showFeedback(msg, type) {
+  const el = document.getElementById('q-feedback');
+  el.textContent = msg;
+  el.className = 'quiz-feedback show ' + type;
+}
+function nextQuestion() { renderQuestion(); }
+function resetQuiz() { qCorrect = 0; qWrong = 0; qTotal = 0; document.getElementById('q-correct').textContent=0; document.getElementById('q-wrong').textContent=0; document.getElementById('q-total').textContent=0; renderQuestion(); }
+
+// ============ PHRASES ============
+function renderPhrases() {
+  const el = document.getElementById('phrase-content');
+  el.innerHTML = phrases.map(g => `
+    <div class="phrase-group">
+      <div class="phrase-group-title">${g.group}</div>
+      ${g.items.map(p => `
+        <div class="phrase-row">
+          <div style="flex:1">
+            <div class="phrase-en">${p.en}</div>
+            <div class="phrase-vi">${p.vi}</div>
+          </div>
+          <button class="phrase-speak" onclick="speak('${p.en.replace(/'/g,"\\'")}')">🔊</button>
+        </div>
+      `).join('')}
+    </div>
+  `).join('');
+}
+
+// ============ TTS ============
+function speak(text) {
+  if (!window.speechSynthesis) return;
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'en-US'; u.rate = 0.85;
+  window.speechSynthesis.cancel();
+  window.speechSynthesis.speak(u);
+}
+
+// ============ NAV ============
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  const tabs = ['learn','flash','quiz','phrases'];
+  document.querySelectorAll('.tab')[tabs.indexOf(id)].classList.add('active');
+}
+
+// INIT
+renderCatGrid();
+renderWordList('beef');
+populateFCSelect();
+renderQuestion();
+renderPhrases();
+</script>
+</body>
+</html>
